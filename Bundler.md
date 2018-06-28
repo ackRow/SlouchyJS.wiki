@@ -1,4 +1,4 @@
-* To get the project started quickly, each script was loaded in `index.html`
+_To get the project started quickly, each script was loaded in `index.html`_
 
 ## Bundling and Transpiling
 
