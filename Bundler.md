@@ -17,4 +17,4 @@ $ yarn add @tensorflow/tfjs
 import * as tf from '@tensorflow/tfjs';
 ```
 
-* Parcel
+### Parcel
