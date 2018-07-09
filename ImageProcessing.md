@@ -95,6 +95,6 @@ capture() {
     });
 }
 ```
-__Other in-browser deep learning applications like [tfjs-yolo-tiny](https://github.com/ModelDepot/tfjs-yolo-tiny) tend to prefer the tensorflow way to capture image from the webcam.__
+Other in-browser deep learning applications like [tfjs-yolo-tiny](https://github.com/ModelDepot/tfjs-yolo-tiny) tend to __prefer the tensorflow way to capture image from the webcam since it is straightforward and works on many modern browsers.__
 
-__However, Tensorflow JS being in an early stage of its development maybe we should keep using ImageCapture waiting for a major version.__
+However, `Tensorflow JS` being in an early stage of its development maybe we should __keep using ImageCapture while waiting for a major version.__
