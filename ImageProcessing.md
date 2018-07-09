@@ -1,6 +1,6 @@
-_Webcam pictures are key to classify the user's posture_
-## Usual Webcam Set Up
-1. Class constructor
+_Processing images from the webcam is the cornerstone of SlouchyJS_
+## Webcam Set-Up (Classic Way)
+__1. Class constructor__
 ``` javascript
 // webcam.js
 class WebCam {
@@ -11,26 +11,45 @@ class WebCam {
   }
 ...
 ```
-2. Stream from the webcam
+###### [source code](https://github.com/ackRow/SlouchyJS/blob/e892e65dace6f98de956a95189fcb0d89564133c/slouchy_js/webcam.js#L12)
+__2. Stream from the webcam__
 ``` javascript
-// webcam.js
 getMediaStream() {
     navigator.getUserMedia = ( navigator.getUserMedia ||
                      navigator.webkitGetUserMedia ||
                      navigator.mozGetUserMedia ||
                      navigator.msGetUserMedia);
 
-    return window.navigator.mediaDevices.getUserMedia({video: true}).then(mediaStream => ...
+    return window.navigator.mediaDevices.getUserMedia({video: true})
+     .then(function(mediaStream)
+     {
+        this.hasWebcamAccess = true;
+
+        // transmitting footage from the webcam to the html video
+        this.videoElmt.srcObject = mediaStream;
+
+        this.mediaStreamTrack = mediaStream.getVideoTracks()[0];
+        // Allow us to extract image from the video stream
+        this.imageCapture = new ImageCapture(this.mediaStreamTrack);
+
+     }.bind(this))
+...
 ```
-3. Taking picture
+###### [source code](https://github.com/ackRow/SlouchyJS/blob/e892e65dace6f98de956a95189fcb0d89564133c/slouchy_js/webcam.js#L21)
+
+__3. Taking picture__
+
+We use the [ImageCapture](https://developer.mozilla.org/en-US/docs/Web/API/ImageCapture) Object from above but only Chrome seems to fully supports it
 ``` javascript
 // webcam.js
 takePicture(img_size) {
     return this.imageCapture.grabFrame().then(imageBitmap => ...
 ```
+###### [source code](https://github.com/ackRow/SlouchyJS/blob/e892e65dace6f98de956a95189fcb0d89564133c/slouchy_js/webcam.js#L56)
 We need to convert the [ImageBitmap](https://developer.mozilla.org/en-US/docs/Web/API/ImageBitmap) to a matrix of pixels to then use `tensorflow`
 
-4. Conversion (tricky way)
+__4. Conversion (tricky way)__
+
 The simple way I found was to use a canvas
 ``` javascript
 // webcam.js
@@ -48,10 +67,13 @@ for(let i = 0; i < img_size; i++){
 }
 return x;
 ```
-It works fine but it require a hidden canvas on the html page
+###### [source code](https://github.com/ackRow/SlouchyJS/blob/e892e65dace6f98de956a95189fcb0d89564133c/slouchy_js/webcam.js#L58)
+* Conlusion
 
-## the Tensorflow way
-Inspired by [tfjs-example](https://github.com/tensorflow/tfjs-examples/blob/master/webcam-transfer-learning/webcam.js)
+__It works fine on Chrome but requires a hidden canvas on the html page.__
+
+## The Tensorflow Way
+Inspired by [tfjs-example](https://github.com/tensorflow/tfjs-examples/blob/master/webcam-transfer-learning/webcam.js).
 
 * Capturing images
 ``` javascript
@@ -73,3 +95,6 @@ capture() {
     });
 }
 ```
+__Other in-browser deep learning applications like [tfjs-yolo-tiny](https://github.com/ModelDepot/tfjs-yolo-tiny) tend to prefer the tensorflow way to capture image from the webcam.__
+
+__However, Tensorflow JS being in an early stage of its development maybe we should keep using ImageCapture waiting for a major version.__
