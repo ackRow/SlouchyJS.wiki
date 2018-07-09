@@ -39,7 +39,7 @@ getMediaStream() {
 
 __3. Taking picture__
 
-We use the [ImageCapture](https://developer.mozilla.org/en-US/docs/Web/API/ImageCapture) Object from above but only Chrome seems to fully supports it
+We use the [ImageCapture](https://developer.mozilla.org/en-US/docs/Web/API/ImageCapture) Object from above but only Chrome seems to fully support it
 ``` javascript
 // webcam.js
 takePicture(img_size) {
