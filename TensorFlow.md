@@ -19,7 +19,7 @@ The CNN is initialised randomly to then be [trained](https://github.com/ackRow/S
 The training is done in a few seconds (MacBook i5) and is usually fairly accurate using 10 epochs : ~75%
 [Hyperparameters](https://github.com/ackRow/SlouchyJS/blob/250afbd17bb918288f64071a775f4531ba46040a/slouchy_js/neural_net.js#L64) could be tuned to get better results.
 
-__However it seems unlikely that this simple CNN will ever capture the complexity of the human posture and rely too much on other factors (lightning or background colour) so it will never generalise.__
+__However it seems unlikely that this simple CNN will ever capture the complexity of the human posture and rely too much on other factors (lightning or background colour) so it will never generalize.__
 
 ## Transfer Learning using Python
 _Python is still the preferred language for deep learning_
